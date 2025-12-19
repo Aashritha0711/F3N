@@ -1,0 +1,8 @@
+{
+  "name": "F3N AI",
+  "description": "Intelligent clinical scribe fusing live audio dictation with PDF/Image lab reports using Gemini 3 Flash.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
