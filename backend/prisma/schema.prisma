@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url  = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(uuid())
+  name           String
+  email          String?  @unique            // optional for placeholder patients
+  password       String?
+  dob           String? 
+  role           Role
+  speciality     String?
+  createdAt      DateTime @default(now())
+  isPlaceholder  Boolean  @default(false)    // ✅ new flag to mark placeholder patients
+  notesAsDoctor  Note[]   @relation("DoctorNotes")
+  notesAsPatient Note[]   @relation("PatientNotes")
+}
+
+model Note {
+  id         String   @id @default(uuid())
+  title      String
+  subjective  String?
+objective   String?
+assessment  String?
+plan        Json?
+
+  transcript String
+  tags       String[]
+  createdAt  DateTime @default(now())
+
+  doctorId   String
+  patientId String?
+
+  doctor     User     @relation("DoctorNotes", fields: [doctorId], references: [id])
+  patient    User?    @relation("PatientNotes", fields: [patientId], references: [id])
+}
+
+
+
+
+enum Role {
+  DOCTOR
+  PATIENT
+}
